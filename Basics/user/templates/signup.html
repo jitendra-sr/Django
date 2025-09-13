@@ -1,0 +1,33 @@
+{% extends "boiler.html" %}
+
+{% block content %}
+
+    <h2>Signup Page</h2>
+
+    <form method="post", enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" name="username"><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email"><br><br>
+
+        <label for="profile_pic">Profile Pic:</label>
+        <input type="file" name="profile_pic"><br><br>
+
+        <label for="file">File:</label>
+        <input type="file" name="file"><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password"><br><br>
+
+        <button type="submit">Signup</button>
+    </form>
+
+    <hr>
+    <div>
+        <a href="{% url 'login' %}">Login</a> | 
+        <a href="{% url 'welcome' %}">Welcome</a>
+    </div>
+
+{% endblock %}

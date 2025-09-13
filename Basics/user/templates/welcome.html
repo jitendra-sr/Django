@@ -1,0 +1,41 @@
+{% extends "boiler.html" %}
+
+{% block content %}
+
+  <h1>Welcome to Django!</h1>
+  <p>
+    <table>
+      <tr>
+        <th>SNo.</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+      {% for user in users %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td>
+        <td>
+          <a href="/delete-user/{{user.id}}">Delete</a> |
+          <a href="/update-user/{{user.id}}">Update</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </p>
+
+  <p>
+    <form>
+      <label for="username">Username:</label>
+      <input type="text" name="search" placeholder="Search by username"><br>
+      <button type="submit">Search</button>
+    </form>
+  </p>
+  
+  <div>
+    <a href="{% url 'signup' %}">Signup</a> | 
+    <a href="{% url 'login' %}">Login</a>
+  </div>
+
+{% endblock %}

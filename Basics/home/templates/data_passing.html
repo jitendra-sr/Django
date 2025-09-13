@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Passing</title>
+</head>
+<body>
+    <p>
+        Welcome to {{ name }}'s page. <br>
+
+        Age: {{ age }} <br>
+
+        City: {{ city }} <br>
+
+        {% if is_active %}
+            Status: Active
+        {% else %}
+            Status: Inactive
+        {% endif %}
+
+        <br>
+        Skills:
+        <ul>
+            {% for skill in skills %}
+                <li>{{ forloop.counter }} {{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <p>
+            {{ about|truncatewords:20 }} <!-- 20 words only -->>
+            <!-- django template tags used to handle data -->   
+        </p>
+
+        <a href="/">Home</a>
+        <a href="/template-view/">Template View</a>
+
+        <!-- We have to used data.name etc, dictionary accessing method if we have passed like that.  -->
+        
+        <!-- for more details about templates visit https://docs.djangoproject.com/en/5.2/ref/templates/builtins/ -->
+    </p>
+</body>
+</html>
